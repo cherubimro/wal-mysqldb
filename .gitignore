@@ -1,0 +1,5 @@
+/obj/
+/bin/
+deps/sparknacl/obj/
+deps/sparknacl/lib/
+deps/dpdk/
