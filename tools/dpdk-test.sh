@@ -7,7 +7,7 @@
 # The two DPDK ends are joined by DPDK's memif PMD: a shared-memory pipe on ONE
 # machine.  It is a real ethdev port, so this genuinely drives EAL bring-up, the
 # C shim, rte_eth_rx_burst/tx_burst and the raw-Ethernet framing (EtherType
-# 0x88B8) -- but memif is NOT kernel bypass and does not cross a wire.  It needs
+# 0x88B9) -- but memif is NOT kernel bypass and does not cross a wire.  It needs
 # no root precisely because it bypasses nothing.  Real bypass (vfio-pci) needs a
 # spare NIC + IOMMU.
 #

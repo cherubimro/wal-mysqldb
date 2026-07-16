@@ -325,7 +325,7 @@ begin
    Relay.Init (Coll);
    Setup_Transport;
    Put_Line (Standard_Error,
-     "[wt_stream_recv] receiving " & (if Use_Dpdk then "via DPDK (EtherType 0x88B8)"
+     "[wt_stream_recv] receiving " & (if Use_Dpdk then "via DPDK (EtherType 0x88B9)"
        else "on UDP port" & Port'Image) & " -> " & To_String (Arch_Dir)
      & (if Use_Key then " (encrypted)" else " (cleartext)"));
 

@@ -12,8 +12,8 @@
  one-shot per 16 MiB segment) stays on UDP: an EAL bring-up per archive_command
  would be pointless.  A default build contains no DPDK and needs none of this.
 
- The link carries raw Ethernet, EtherType 0x88B8 (distinct from gnat-lt-pro's
- 0x88B6 and opc-diode's 0x88B7, so the three can share one lab segment).
+ The link carries raw Ethernet, EtherType 0x88B9 (distinct from gnat-lt-pro's 0x88B6, opc-diode's 0x88B7
+ and wal-postgresqldb's 0x88B8).
 
 
 ===============================================================================
@@ -86,7 +86,7 @@
 
  1.1  TWO PHYSICAL MACHINES on the same L2 segment (same switch/VLAN, or a
       direct cable).  Prefer a direct cable or a dumb switch.  Wi-Fi will not
-      work.  Cloud networks drop unknown-EtherType frames and we use 0x88B8.
+      work.  Cloud networks drop unknown-EtherType frames and we use 0x88B9.
       Bridged local VMs do work.
 
       On a real diode you would put a one-way media converter (TX fibre only)
@@ -231,7 +231,7 @@
       sudo ./bin/wt_stream_recv 0 /var/lib/wal-mirror/staging \
            /var/lib/wal-mirror/archive --with-dpdk --eal "-l 0" --key <64 hex>
 
-      Expect:  [wt_stream_recv] receiving via DPDK (EtherType 0x88B8) -> ...
+      Expect:  [wt_stream_recv] receiving via DPDK (EtherType 0x88B9) -> ...
 
  ON THE PRIMARY (high side) -- stream binlog pages as MariaDB writes them:
 
@@ -292,7 +292,7 @@
  wt_dpdk_shim.c) land on the data path, inside the TCB.  vfio-pci additionally
  needs root to set up, an IOMMU, and a spare NIC.  The shim is kept small and
  total so it can be reviewed line by line: an mbuf never escapes it, RX is
- bounded and drops non-0x88B8 frames, and Ada holds no DPDK pointer.
+ bounded and drops non-0x88B9 frames, and Ada holds no DPDK pointer.
 
  Use DPDK when the WAL rate genuinely needs kernel bypass.  Otherwise the UDP
  default carries the same guarantees with a far smaller thing to trust.

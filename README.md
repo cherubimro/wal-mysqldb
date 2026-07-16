@@ -184,7 +184,7 @@ idempotent, crash-recoverable apply. The instance runs `read_only=ON`.
 
 The proven core never names a socket, so the transport lives wholly in the trusted shell. The default
 is `GNAT.Sockets` UDP. An optional **DPDK** poll-mode backend moves the streaming daemons' packets as
-raw Ethernet frames (EtherType `0x88B8`), bypassing the kernel:
+raw Ethernet frames (EtherType `0x88B9`), bypassing the kernel:
 
 ```sh
 DPDK_PREFIX=/path/to/dpdk-install WITH_DPDK=yes ./tools/build.sh   # or apt install libdpdk-dev

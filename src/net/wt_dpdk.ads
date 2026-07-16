@@ -8,7 +8,7 @@
 --  The proven core never names a socket; which mechanism carries a packet is a
 --  property of the shell alone (docs/ASSURANCE.md).  This is the poll-mode
 --  alternative to GNAT.Sockets UDP: it moves each packet as a raw Ethernet
---  frame (EtherType 0x88B8), bypassing the kernel network stack.
+--  frame (EtherType 0x88B9), bypassing the kernel network stack.
 --
 --  A Frame is a fixed MTU-sized byte buffer, big enough for BOTH transports:
 --    * archive : an Lt_Wire packet   (1472 bytes)

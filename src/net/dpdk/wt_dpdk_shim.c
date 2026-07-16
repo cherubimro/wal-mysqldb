@@ -29,9 +29,9 @@
  *  WIRE FORMAT
  *  -----------
  *      | rte_ether_hdr (14) | packet (<= 1472 bytes, verbatim) |
- *  EtherType 0x88B8 (an IEEE "local experimental" value, distinct from the
- *  0x88B6 gnat-lt-pro and 0x88B7 opc-diode use, so all three can share a lab
- *  segment).  The packet rides raw: no IP, no UDP.  WT_MAX_PKT = 1472 covers an
+ *  EtherType 0x88B9 (an IEEE "local experimental" value, distinct from the
+ *  0x88B6 gnat-lt-pro, 0x88B7 opc-diode and 0x88B8 wal-postgresqldb use, so all
+ *  four can share a lab segment).  The packet rides raw: no IP, no UDP.  WT_MAX_PKT = 1472 covers an
  *  archive Lt_Wire packet (1472) and a streaming Diode_Wire packet (<= 1425).
  */
 
@@ -46,7 +46,7 @@
 #include <rte_ether.h>
 
 #define WT_MAX_PKT    1472                             /* Wt_Dpdk.Max_Frame     */
-#define WT_ETHERTYPE  0x88B8
+#define WT_ETHERTYPE  0x88B9
 #define WT_BURST      64                               /* = Wt_Dpdk.Batch       */
 
 static struct rte_mempool   *wt_pool;
